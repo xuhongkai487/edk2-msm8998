@@ -69250,15 +69250,13 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM", "MSM8998", 0x00000003)
                 }
             }
 
-            Name (_DEP, Package (0x08)  // _DEP: Dependencies
+            Name (_DEP, Package (0x06)  // _DEP: Dependencies
             {
                 MMU0, 
                 MMU1, 
                 PEP0, 
                 PMIC, 
-                PILC, 
                 RPEN, 
-                TREE, 
                 SCM0
             })
             Method (_CRS, 0, NotSerialized)  // _CRS: Current Resource Settings
