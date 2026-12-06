@@ -69242,6 +69242,11 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM", "MSM8998", 0x00000003)
             Name (_CID, "ACPIQCOM007C")  // _CID: Compatible ID
             Name (_UID, Zero)  // _UID: Unique ID
             Name (_HRV, 0x7C)  // _HRV: Hardware Revision
+            Method (_STA, 0, NotSerialized)  // _STA: Status
+            {
+                Return (0x0F)
+            }
+
             Device (MON0)
             {
                 Method (_ADR, 0, NotSerialized)  // _ADR: Address
@@ -69295,12 +69300,6 @@ DefinitionBlock ("", "DSDT", 2, "QCOMM", "MSM8998", 0x00000003)
                         0x0C9E0000,         // Address Base
                         0x0000002C,         // Address Length
                         )
-                    GpioIo (Exclusive, PullUp, 0x0000, 0x0000, IoRestrictionNone,
-                        "\\_SB.GIO0", 0x00, ResourceConsumer, ,
-                        )
-                        {   // Pin list
-                            0x005E
-                        }
                 })
                 Return (RBUF) /* \_SB_.GPU0._CRS.RBUF */
             }
